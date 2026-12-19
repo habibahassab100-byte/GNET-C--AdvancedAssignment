@@ -1,7 +1,8 @@
-﻿using System.Data.Common;
+﻿using System.Collections.Generic;
+using System.Data.Common;
+using System.Diagnostics.Metrics;
 using System.Reflection.Metadata;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-using System.Collections.Generic;
 namespace GNET_C__AdvancedAssignment
 {
     internal class Program
@@ -106,7 +107,12 @@ namespace GNET_C__AdvancedAssignment
            index >= 0 && index < list.Count ? list[index] : default;
         }
         #endregion
+        #region Question 18
+        // Each closed generic type(like Counter< int > and Counter<string>)
+        // has its own separate copy of the static members.
+        class Counter<T> { public static int Count; }
        
+        #endregion
         static void Main(string[] args)
         {
             #region Queston 1
@@ -128,10 +134,15 @@ namespace GNET_C__AdvancedAssignment
             Action<string> b = a;
             #endregion
             #region Question 17
-           // Covariance(out) goes from derived to base and is used for outputs,
+            // Covariance(out) goes from derived to base and is used for outputs,
             //e.g.IEnumerable<string> → IEnumerable<object>.Contravariance(in) goes from base to derived and is used for inputs, e.g.Action<object> → Action<string>
-           
-           #endregion
+
+            #endregion
+            #region Question 18
+            Counter<int>.Count = 5;
+            Console.WriteLine(Counter<string>.Count);
+            #endregion
+
         }
     }
 }
