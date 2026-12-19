@@ -38,6 +38,19 @@ namespace GNET_C__AdvancedAssignment
             b = temp;
         }
         #endregion
+        #region Question 5 
+       // Write a generic method FindMax < T > that finds maximum
+       //value
+
+        static T FindMax<T>(IEnumerable<T> items) where T : IComparable<T>
+        {
+            T max = items.First();
+            foreach (var item in items)
+                if (item.CompareTo(max) > 0) max = item;
+            return max;
+        }
+        #endregion
+
         static void Main(string[] args)
         {
             #region Queston 1
