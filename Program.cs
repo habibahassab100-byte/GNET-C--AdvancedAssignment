@@ -1,4 +1,6 @@
-﻿using static System.Runtime.InteropServices.JavaScript.JSType;
+﻿using System.Data.Common;
+using System.Reflection.Metadata;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace GNET_C__AdvancedAssignment
 {
@@ -14,6 +16,20 @@ namespace GNET_C__AdvancedAssignment
             public T Get(int index) => items[index];
         }
 
+        #endregion
+        #region Question 3 
+        //What are multiple type parameters? Write Pair<TKey,
+        //TValue>.
+      //A class can have more than one type parameter.
+         class Pair<TKey, TValue>
+        {
+            public TKey Key { get; set; }
+            public TValue Value { get; set; }
+            public Pair(TKey key, TValue value) { Key = key; Value = value; }
+        }
+        #endregion
+        #region Question 4 
+       
         #endregion
         static void Main(string[] args)
         {
