@@ -50,7 +50,17 @@ namespace GNET_C__AdvancedAssignment
             return max;
         }
         #endregion
-
+        #region Question 6 
+        // What is a generic interface? Write IRepository<T>.
+       // A generic interface defines a contract that works with any type.
+         interface IRepository<T>
+        {
+            void Add(T item);
+            T GetById(int id);
+            IEnumerable<T> GetAll();
+            void Delete(int id);
+        }
+        #endregion
         static void Main(string[] args)
         {
             #region Queston 1
