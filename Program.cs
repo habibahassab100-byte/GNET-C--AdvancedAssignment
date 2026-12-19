@@ -75,6 +75,20 @@ namespace GNET_C__AdvancedAssignment
         static T Create<T>() where T : new() => new T();
 
         #endregion
+        #region Question 10
+        //Interface constraint: T must implement the interface
+        static bool IsGreater<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) > 0;
+        #endregion
+        #region Question 11
+        // Base class constraint : T must inherit from a specific class.
+        class Animal { public void Eat() { } }
+        class Zoo<T> where T : Animal
+        {
+            public void Feed(T animal) => animal.Eat();
+        }
+
+        #endregion
+
         static void Main(string[] args)
         {
             #region Queston 1
