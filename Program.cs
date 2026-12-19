@@ -1,7 +1,7 @@
 ﻿using System.Data.Common;
 using System.Reflection.Metadata;
 using static System.Runtime.InteropServices.JavaScript.JSType;
-
+using System.Collections.Generic;
 namespace GNET_C__AdvancedAssignment
 {
     internal class Program
@@ -106,6 +106,7 @@ namespace GNET_C__AdvancedAssignment
            index >= 0 && index < list.Count ? list[index] : default;
         }
         #endregion
+       
         static void Main(string[] args)
         {
             #region Queston 1
@@ -115,7 +116,12 @@ namespace GNET_C__AdvancedAssignment
             // We use generics to:Reuse code Provide type safety.
             //Avoid type casting,Reduce code duplication.
             #endregion
-            
+            #region Question 15
+            //Covariance lets you use a more derived type than the one specified.
+            // The out keyword marks T as output only (used as a return type).
+            IEnumerable<string> strings = new List<string>();
+            IEnumerable<object> objects = strings;
+            #endregion
         }
     }
 }
