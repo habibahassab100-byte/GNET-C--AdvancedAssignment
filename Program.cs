@@ -65,6 +65,11 @@ namespace GNET_C__AdvancedAssignment
         //struct constraint : T must be a non-nullable value type.
         class Wrapper<T> where T : struct { public T Value; }
         #endregion
+        #region Question 8 
+        // class constraint : T must be a reference type.
+        class Service<T> where T : class { public T Item = null; }
+
+        #endregion
         static void Main(string[] args)
         {
             #region Queston 1
