@@ -91,7 +91,11 @@ namespace GNET_C__AdvancedAssignment
         #region Question 12
         // Separate the constraints with commas(class/struct first, new () last).
         class Zoo1<T> where T : Animal, IComparable<T>, new() { }
-        
+
+        #endregion
+        #region Question 13 
+        // default(T) (or just default) gives the default value of T: null for reference types,
+        // 0 for numbers, false for bool.
         #endregion
 
         static void Main(string[] args)
