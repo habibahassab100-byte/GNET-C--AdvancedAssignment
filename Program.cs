@@ -29,7 +29,14 @@ namespace GNET_C__AdvancedAssignment
         }
         #endregion
         #region Question 4 
-       
+        //What is a generic method? Write Swap<T> method
+        // generic method has its own type parameter and works with any type.
+        static void Swap<T>(ref T a, ref T b)
+        {
+            T temp = a;
+            a = b;
+            b = temp;
+        }
         #endregion
         static void Main(string[] args)
         {
