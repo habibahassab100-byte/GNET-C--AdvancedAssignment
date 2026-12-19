@@ -70,6 +70,11 @@ namespace GNET_C__AdvancedAssignment
         class Service<T> where T : class { public T Item = null; }
 
         #endregion
+        #region Question 9
+        //new () constraint: T must have a public parameterless constructor
+        static T Create<T>() where T : new() => new T();
+
+        #endregion
         static void Main(string[] args)
         {
             #region Queston 1
