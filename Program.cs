@@ -117,7 +117,43 @@ namespace GNET_C__AdvancedAssignment
         class Base<T> { }
         class A : Base<int> { }          
         class B<T> : Base<T> { }         
-        class C<T> : Base<T> where T : class { }  
+        class C<T> : Base<T> where T : class { }
+        #endregion
+        #region Question 20
+        class Cache<TKey, TValue> where TKey : notnull
+        {
+            private class Entry
+            {
+                public TValue Value;
+                public DateTime Expiry;
+            }
+
+            private Dictionary<TKey, Entry> store = new Dictionary<TKey, Entry>();
+
+            public void Add(TKey key, TValue value, TimeSpan ttl)
+            {
+                store[key] = new Entry { Value = value, Expiry = DateTime.Now.Add(ttl) };
+            }
+
+            public TValue Get(TKey key)
+            {
+                if (Contains(key)) return store[key].Value;
+                return default;
+            }
+
+            public bool Remove(TKey key) => store.Remove(key);
+
+            public bool Contains(TKey key)
+            {
+                if (!store.TryGetValue(key, out var entry)) return false;
+                if (entry.Expiry < DateTime.Now)
+                {
+                    store.Remove(key);
+                    return false;
+                }
+                return true;
+            }
+        }
         #endregion
         static void Main(string[] args)
         {
