@@ -111,7 +111,13 @@ namespace GNET_C__AdvancedAssignment
         // Each closed generic type(like Counter< int > and Counter<string>)
         // has its own separate copy of the static members.
         class Counter<T> { public static int Count; }
-       
+
+        #endregion
+        #region Question 19
+        class Base<T> { }
+        class A : Base<int> { }          
+        class B<T> : Base<T> { }         
+        class C<T> : Base<T> where T : class { }  
         #endregion
         static void Main(string[] args)
         {
