@@ -80,13 +80,18 @@ namespace GNET_C__AdvancedAssignment
         static bool IsGreater<T>(T a, T b) where T : IComparable<T> => a.CompareTo(b) > 0;
         #endregion
         #region Question 11
-        // Base class constraint : T must inherit from a specific class.
+        //Base class constraint : T must inherit from a specific class.
         class Animal { public void Eat() { } }
         class Zoo<T> where T : Animal
         {
             public void Feed(T animal) => animal.Eat();
         }
 
+        #endregion
+        #region Question 12
+        // Separate the constraints with commas(class/struct first, new () last).
+        class Zoo1<T> where T : Animal, IComparable<T>, new() { }
+        
         #endregion
 
         static void Main(string[] args)
