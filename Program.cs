@@ -127,6 +127,11 @@ namespace GNET_C__AdvancedAssignment
             Action<object> a = o => Console.WriteLine(o);
             Action<string> b = a;
             #endregion
+            #region Question 17
+           // Covariance(out) goes from derived to base and is used for outputs,
+            //e.g.IEnumerable<string> → IEnumerable<object>.Contravariance(in) goes from base to derived and is used for inputs, e.g.Action<object> → Action<string>
+           
+           #endregion
         }
     }
 }
