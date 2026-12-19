@@ -97,7 +97,15 @@ namespace GNET_C__AdvancedAssignment
         // default(T) (or just default) gives the default value of T: null for reference types,
         // 0 for numbers, false for bool.
         #endregion
-
+        #region Question 14
+        class SafeList<T>
+        {
+            private List<T> list = new List<T>();
+            public void Add(T item) => list.Add(item);
+            public T Get(int index) =>
+           index >= 0 && index < list.Count ? list[index] : default;
+        }
+        #endregion
         static void Main(string[] args)
         {
             #region Queston 1
