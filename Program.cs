@@ -122,6 +122,11 @@ namespace GNET_C__AdvancedAssignment
             IEnumerable<string> strings = new List<string>();
             IEnumerable<object> objects = strings;
             #endregion
+            #region Question 16
+           // Contravariance lets you use a less derived(more general) type than the one specified.The in keyword marks T as input only(used as a parameter).
+            Action<object> a = o => Console.WriteLine(o);
+            Action<string> b = a;
+            #endregion
         }
     }
 }
