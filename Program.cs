@@ -61,6 +61,10 @@ namespace GNET_C__AdvancedAssignment
             void Delete(int id);
         }
         #endregion
+        #region Question 7
+        //struct constraint : T must be a non-nullable value type.
+        class Wrapper<T> where T : struct { public T Value; }
+        #endregion
         static void Main(string[] args)
         {
             #region Queston 1
